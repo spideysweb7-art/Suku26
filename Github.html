@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Her — My Everything 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0a0;
+    --deep-rose: #c96b6b;
+    --blush: #f5d5d5;
+    --cream: #fdf6f0;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a0;
+    --dark: #1a0f0f;
+    --mid: #3d2020;
+    --text: #2d1515;
+    --soft: rgba(232,160,160,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(232,160,160,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none; z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s ease, opacity 0.3s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 20px 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(26,15,15,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--rose);
+    letter-spacing: 1px;
+  }
+  .nav-links {
+    display: flex; gap: 35px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--blush);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--rose); }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 60%, #3d1515 0%, #1a0808 40%, #0d0505 100%);
+  }
+  .hero-petals {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .petal {
+    position: absolute;
+    width: 6px; height: 10px;
+    background: radial-gradient(ellipse, #e8a0a0, #c96b6b);
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(-30px) rotate(0deg); }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(720deg) translateX(60px); }
+  }
+  .hero-content {
+    text-align: center; z-index: 2; padding: 20px;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 8px;
+    color: var(--gold); text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--cream);
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+    margin-bottom: 10px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--rose);
+  }
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--gold-light);
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+    margin-bottom: 50px;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.5; animation: fadeUp 1s 2.5s forwards;
+  }
+  .scroll-hint span { font-size: 0.6rem; letter-spacing: 4px; color: var(--rose); }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.2); opacity: 1; }
+  }
+
+  /* TIMER SECTION */
+  #timer {
+    min-height: 60vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #0d0505 0%, #1a0a0a 100%);
+    position: relative;
+  }
+  .timer-label {
+    font-size: 0.65rem; letter-spacing: 8px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 50px;
+    text-align: center;
+  }
+  .countdown-grid {
+    display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;
+  }
+  .countdown-unit {
+    display: flex; flex-direction: column; align-items: center;
+    background: rgba(232,160,160,0.05);
+    border: 1px solid rgba(232,160,160,0.15);
+    padding: 30px 40px;
+    min-width: 130px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .countdown-unit::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,160,160,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .countdown-unit:hover::before { opacity: 1; }
+  .countdown-unit:hover { border-color: rgba(232,160,160,0.4); }
+  .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: var(--rose); line-height: 1;
+    transition: transform 0.3s;
+  }
+  .countdown-unit:hover .countdown-number { transform: scale(1.05); }
+  .countdown-word {
+    font-size: 0.6rem;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--blush); opacity: 0.6; margin-top: 10px;
+  }
+  .timer-message {
+    margin-top: 60px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem; color: var(--gold-light);
+    text-align: center; opacity: 0.8;
+    max-width: 600px;
+  }
+
+  /* SECTION STYLES */
+  .section-header {
+    text-align: center; margin-bottom: 70px;
+  }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 8px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 15px; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    margin: 25px auto 0;
+  }
+
+  /* PHOTO COLLAGE */
+  #photos {
+    padding: 120px 20px;
+    background: #0d0505;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-track-wrapper {
+    overflow: hidden;
+    margin-top: 60px;
+    -webkit-mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .photo-track {
+    display: flex; gap: 20px;
+    width: max-content;
+  }
+  .photo-track.row1 { animation: slideLeft 40s linear infinite; }
+  .photo-track.row2 { animation: slideRight 35s linear infinite; margin-top: 20px; }
+  .photo-track.row3 { animation: slideLeft 45s linear infinite; margin-top: 20px; }
+  
+  @keyframes slideLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes slideRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  .photo-frame {
+    flex-shrink: 0;
+    width: 220px; height: 280px;
+    background: var(--mid);
+    border: 1px solid rgba(232,160,160,0.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s;
+  }
+  .photo-frame:hover {
+    transform: scale(1.04) rotate(1deg);
+    border-color: rgba(232,160,160,0.6);
+    z-index: 10;
+  }
+  .photo-frame-inner {
+    width: 90%; height: 85%;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 50%, #a04040 100%);
+    background-size: cover;
+    background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .photo-placeholder-text {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,15,15,0.9), transparent);
+    padding: 20px 15px 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.9rem; color: var(--cream);
+    text-align: center;
+  }
+  .photo-number {
+    position: absolute; top: 8px; left: 12px;
+    font-size: 0.55rem; letter-spacing: 2px;
+    color: rgba(232,160,160,0.6);
+  }
+
+  /* QUESTIONNAIRE */
+  #quiz {
+    padding: 120px 40px;
+    background: linear-gradient(180deg, #0d0505, #150808);
+    position: relative;
+  }
+  .quiz-grid {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .quiz-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(232,160,160,0.12);
+    padding: 35px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .quiz-card:hover { border-color: rgba(232,160,160,0.35); transform: translateY(-3px); }
+  .quiz-card-icon { font-size: 2rem; margin-bottom: 15px; }
+  .quiz-card-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--cream); margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    padding: 10px 16px;
+    border: 1px solid rgba(232,160,160,0.15);
+    background: transparent;
+    color: var(--blush);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+  }
+  .quiz-option:hover { background: rgba(232,160,160,0.1); border-color: var(--rose); color: var(--cream); }
+  .quiz-option.selected {
+    background: rgba(232,160,160,0.2);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .quiz-result-panel {
+    max-width: 1000px; margin: 50px auto 0;
+    background: rgba(232,160,160,0.06);
+    border: 1px solid rgba(232,160,160,0.2);
+    padding: 40px;
+    text-align: center;
+    display: none;
+  }
+  .quiz-result-panel.visible { display: block; animation: fadeUp 0.6s ease; }
+  .quiz-result-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem; color: var(--gold-light); margin-bottom: 15px;
+  }
+  .quiz-result-text {
+    font-size: 0.85rem; line-height: 2; color: var(--blush); letter-spacing: 1px;
+  }
+  .quiz-result-btn {
+    margin-top: 20px; padding: 14px 35px;
+    background: transparent;
+    border: 1px solid var(--rose); color: var(--rose);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .quiz-result-btn:hover { background: var(--rose); color: var(--dark); }
+
+  /* GIFT GENERATOR */
+  #gifts {
+    padding: 120px 40px;
+    background: #0d0505;
+  }
+  .gift-center { max-width: 700px; margin: 0 auto; text-align: center; }
+  .gift-box-display {
+    width: 220px; height: 220px; margin: 50px auto;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+  .gift-box-visual {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #c96b6b, #a04040);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative; overflow: visible;
+    box-shadow: 0 20px 60px rgba(201,107,107,0.3);
+  }
+  .gift-ribbon-h {
+    position: absolute; top: 50%; left: 0; right: 0;
+    height: 20px;
+    background: var(--gold); transform: translateY(-50%);
+  }
+  .gift-ribbon-v {
+    position: absolute; left: 50%; top: 0;
+    bottom: 0; width: 20px;
+    background: var(--gold); transform: translateX(-50%);
+  }
+  .gift-bow {
+    position: absolute; top: -20px;
+    left: 50%; transform: translateX(-50%);
+    font-size: 2.5rem;
+  }
+  .gift-result {
+    min-height: 100px;
+    padding: 30px;
+    border: 1px solid rgba(232,160,160,0.15);
+    background: rgba(232,160,160,0.04);
+    margin: 30px auto;
+    max-width: 500px;
+    transition: all 0.5s;
+  }
+  .gift-result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--rose); margin-bottom: 10px;
+  }
+  .gift-result-desc {
+    font-size: 0.75rem; line-height: 2; color: var(--blush); letter-spacing: 1px;
+  }
+  .gen-btn {
+    padding: 18px 50px;
+    background: linear-gradient(135deg, var(--deep-rose), #a04040);
+    border: none; color: var(--cream);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 10px 30px rgba(201,107,107,0.3);
+  }
+  .gen-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(201,107,107,0.5);
+  }
+  .gen-btn:active { transform: translateY(0); }
+  .gift-shake {
+    animation: giftShake 0.5s ease;
+  }
+  @keyframes giftShake {
+    0%,100% { transform: rotate(-2deg) translateY(0); }
+    20% { transform: rotate(8deg) translateY(-5px); }
+    40% { transform: rotate(-8deg) translateY(-10px); }
+    60% { transform: rotate(8deg) translateY(-5px); }
+    80% { transform: rotate(-3deg) translateY(-2px); }
+  }
+
+  /* DATE IDEAS */
+  #dates {
+    padding: 120px 40px;
+    background: linear-gradient(180deg, #150808, #0d0505);
+  }
+  .months-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .month-card {
+    border: 1px solid rgba(232,160,160,0.12);
+    padding: 30px 25px;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.4s; cursor: grab;
+    position: relative; overflow: hidden;
+  }
+  .month-card:active {
+    cursor: grabbing;
+  }
+  .month-card.over {
+    border-color: var(--rose);
+    background: rgba(232,160,160,0.1);
+  }
+  .month-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .month-card:hover::after { transform: scaleX(1); }
+  .month-card:hover { border-color: rgba(232,160,160,0.3); transform: translateY(-5px); }
+  
+  .month-label {
+    font-size: 0.55rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; pointer-events: none;
+  }
+  .month-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--cream); margin-bottom: 15px; pointer-events: none;
+  }
+  .month-idea {
+    font-size: 0.75rem; line-height: 1.9; color: var(--blush);
+    letter-spacing: 0.5px; pointer-events: none;
+  }
+  .month-emoji { font-size: 2rem; margin-bottom: 12px; display: block; pointer-events: none; }
+  .date-idea-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 14px;
+    border: 1px solid rgba(232,160,160,0.25);
+    font-size: 0.6rem; letter-spacing: 2px;
+    color: var(--rose); text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  /* REASONS */
+  #reasons {
+    padding: 120px 40px;
+    background: #0d0505;
+  }
+  .reasons-intro {
+    max-width: 700px; margin: 0 auto 70px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; line-height: 1.9;
+    color: var(--blush); font-style: italic;
+  }
+  .reasons-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: rgba(232,160,160,0.08);
+    border: 1px solid rgba(232,160,160,0.08);
+  }
+  .reason-cell {
+    padding: 35px 30px;
+    background: var(--dark);
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .reason-cell:hover { background: rgba(232,160,160,0.04); }
+  .reason-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: rgba(232,160,160,0.15);
+    line-height: 1; flex-shrink: 0;
+    min-width: 50px;
+    font-weight: 300;
+  }
+  .reason-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--rose);
+    margin-bottom: 8px;
+  }
+  .reason-desc {
+    font-size: 0.73rem; color: var(--blush);
+    line-height: 1.9; opacity: 0.8;
+    letter-spacing: 0.3px;
+  }
+  .reasons-footer {
+    max-width: 800px; margin: 80px auto 0;
+    text-align: center; padding: 50px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.04);
+  }
+  .reasons-footer-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+  .reasons-footer-sub {
+    margin-top: 20px; font-size: 0.65rem;
+    letter-spacing: 3px; color: var(--rose);
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 80px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #0d0505, #000000);
+  }
+  .footer-heart {
+    font-size: 3rem; display: block; margin-bottom: 20px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    20% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.15); }
+  }
+  .footer-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem; color: var(--rose);
+  }
+  .footer-made-with {
+    margin-top: 20px; font-size: 0.6rem;
+    letter-spacing: 4px; color: rgba(232,160,160,0.4);
+    text-transform: uppercase;
+  }
+
+  /* UTILITY */
+  .divider {
+    width: 1px; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--rose), transparent);
+    margin: 0 auto;
+  }
+
+  /* Sparkle on hover for buttons */
+  .sparkle-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .sparkle-btn::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width 0.5s, height 0.5s;
+  }
+  .sparkle-btn:hover::after { width: 300px; height: 300px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 15px 20px; }
+    .nav-links { gap: 15px; }
+    .nav-links a { font-size: 0.6rem; letter-spacing: 1.5px; }
+    .countdown-grid { gap: 12px; }
+    .countdown-unit { padding: 20px 22px; min-width: 90px; }
+    .countdown-number { font-size: 2.8rem; }
+    #quiz, #gifts, #dates, #reasons, #photos { padding: 80px 20px; }
+    .reasons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">For Her 🌸</div>
+  <ul class="nav-links">
+    <li><a href="#timer">Countdown</a></li>
+    <li><a href="#photos">Us</a></li>
+    <li><a href="#quiz">Your Wishes</a></li>
+    <li><a href="#gifts">Gifts</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#reasons">Reasons</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-petals" id="petalsContainer"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">A love letter in pixels</p>
+    <h1 class="hero-title">Happy <em>Birthday</em><br>My Love</h1>
+    <p class="hero-subtitle">23rd May 2026 — A day as beautiful as you</p>
+  </div>
+ 
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="timer">
+  <p class="timer-label">✦ The Countdown Has Begun ✦</p>
+  <div class="countdown-grid">
+    <div class="countdown-unit">
+      <span class="countdown-number" id="days">00</span>
+      <span class="countdown-word">Days</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="hours">00</span>
+      <span class="countdown-word">Hours</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="minutes">00</span>
+      <span class="countdown-word">Minutes</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="seconds">00</span>
+      <span class="countdown-word">Seconds</span>
+    </div>
+  </div>
+  <p class="timer-message" id="timerMsg">Every second is one second closer to celebrating you 🌸</p>
+</section>
+
+<section id="photos">
+  <div class="section-header">
+    <span class="section-tag">✦ Our Story ✦</span>
+    <h2 class="section-title">26 Frames of <em>Us</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="photo-track-wrapper">
+    <div class="photo-track row1" id="row1"></div>
+    <div class="photo-track row2" id="row2"></div>
+    <div class="photo-track row3" id="row3"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="section-header">
+    <span class="section-tag">✦ Tell Me Everything ✦</span>
+    <h2 class="section-title">Your Perfect <em>Birthday</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="quiz-grid" id="quizGrid"></div>
+
+  <div class="quiz-result-panel" id="quizResult">
+    <div class="quiz-result-title">Your Perfect Birthday Blueprint ✨</div>
+    <div class="quiz-result-text" id="quizResultText"></div>
+    <button class="quiz-result-btn" onclick="compileResults()">Generate Surprise Plan 🌸</button>
+  </div>
+</section>
+
+<section id="gifts">
+  <div class="section-header">
+    <span class="section-tag">✦ Surprise! ✦</span>
+    <h2 class="section-title">The Gift <em>Oracle</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="gift-center">
+    <p style="font-size:0.75rem;letter-spacing:2px;color:var(--blush);opacity:0.7;text-align:center;">Click the box to unwrap a surprise gift idea curated just for you</p>
+    <div class="gift-box-display" id="giftBox" onclick="generateGift()">
+      <div class="gift-box-visual" id="giftBoxVisual">
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-bow">🎀</div>
+        <span id="giftEmoji" style="position:relative;z-index:2;font-size:4rem">🎁</span>
+      </div>
+    </div>
+
+    <div class="gift-result" id="giftResult">
+      <div class="gift-result-name" id="giftName">Click the box above ✨</div>
+      <div class="gift-result-desc" id="giftDesc">Each click reveals a thoughtful gift idea picked with love — just for you.</div>
+    </div>
+
+    <button class="gen-btn sparkle-btn" onclick="generateGift()">Unwrap Another 🎁</button>
+  </div>
+</section>
+
+<section id="dates">
+  <div class="section-header">
+    <span class="section-tag">✦ 12 Months of Love ✦</span>
+    <h2 class="section-title">A Year of <em>Adventures</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <p style="text-align:center;font-size:0.7rem;letter-spacing:2px;color:var(--blush);opacity:0.7;margin-bottom:60px;max-width:500px;margin-left:auto;margin-right:auto;">One magical date idea for each month of the year — but you get to decide! <strong>Click, drag, and drop the cards</strong> to arrange these adventures into your perfect year.</p>
+
+  <div class="months-grid" id="monthsGrid"></div>
+</section>
+
+<section id="reasons">
+  <div class="section-header">
+    <span class="section-tag">✦ But Really, Infinitely ✦</span>
+    <h2 class="section-title">26 Reasons I <em>Love</em> You</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="reasons-intro">
+    "These are just 26 of the infinite, uncountable, endless reasons you have my whole heart. This list could wrap around the earth a thousand times and still not capture everything you mean to me."
+  </div>
+
+  <div class="reasons-grid" id="reasonsGrid"></div>
+
+  <div class="reasons-footer">
+    <div class="reasons-footer-quote">
+      "There aren't enough words in every language ever spoken<br>
+      to truly describe how deeply and completely I love you."
+    </div>
+    <div class="reasons-footer-sub">∞ · This is only the beginning · ∞</div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-heart">💕</span>
+  <div class="footer-name">Happy Birthday, My Love</div>
+  <div class="footer-made-with">Made with every last piece of my heart · 23 May 2026</div>
+</footer>
+
+<script>
+// --- CURSOR ---
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// --- PETALS ---
+const petalContainer = document.getElementById('petalsContainer');
+for (let i = 0; i < 25; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDelay = (Math.random() * 8) + 's';
+  p.style.animationDuration = (8 + Math.random() * 8) + 's';
+  p.style.width = (4 + Math.random() * 6) + 'px';
+  p.style.height = (6 + Math.random() * 8) + 'px';
+  p.style.opacity = 0;
+  petalContainer.appendChild(p);
+}
+
+// --- COUNTDOWN ---
+function updateCountdown() {
+  const target = new Date('2026-05-23T00:00:00');
+  const now = new Date();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById('days').textContent = '🎉';
+    document.getElementById('hours').textContent = '🎂';
+    document.getElementById('minutes').textContent = '🌸';
+    document.getElementById('seconds').textContent = '💕';
+    document.getElementById('timerMsg').textContent = 'Happy Birthday, my love! Today is YOUR day! 🎉🌸';
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('days').textContent = String(d).padStart(2,'0');
+  document.getElementById('hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// --- PHOTO FRAMES ---
+const photoData = [
+  { img: 'pic1.JPEG', label: 'The Beginning of Us ✨' },
+  { img: 'pic2.JPEG', label: '25th & Still Glowing 🌸' },
+  { img: 'pic3.JPEG', label: 'A Pinch of Love & Chaos 🧂💕' },
+  { img: 'pic4.JPEG', label: 'Serving Italian Romance 🍝' },
+  { img: 'pic5.JPEG', label: 'Fearless With You ❤️' },
+  { img: 'pic6.JPEG', label: 'Pure Awesomeness ✨' },
+  { img: 'pic7.JPEG', label: 'Beer First, Pictures Later 🍺📸' },
+  { img: 'pic8.JPEG', label: 'Peace Feels Like You 🌿' },
+  { img: 'pic9.JPEG', label: 'My Forever Person 💍' },
+  { img: 'pic10.JPEG', label: 'Just a Girl in Love 🌸' },
+  { img: 'pic11.JPEG', label: 'Cha Cha & Happy Hearts 💃' },
+  { img: 'pic12.JPEG', label: 'Always My Valentine ❤️' },
+  { img: 'pic13.JPEG', label: 'Still Looking for the Baby 👀😂' },
+  { img: 'pic14.JPEG', label: 'Hold My Hand Always 🤝' },
+  { img: 'pic15.JPEG', label: 'Certified Silly Together 🤪' },
+  { img: 'pic16.JPEG', label: 'Too Much Food, No Regrets 🍜' },
+  { img: 'pic17.JPEG', label: 'Party Mode: ON 🎉' },
+  { img: 'pic18.JPEG', label: 'Love in One Little Heart ❤️' },
+  { img: 'pic19.JPEG', label: 'Who Took This Masterpiece? 📸' },
+  { img: 'pic20.JPEG', label: 'Happy Tummies, Happy Us 🍕💕' },
+  { img: 'pic21.JPEG', label: '7 Roses for My Favorite Girl 🌹' },
+  { img: 'pic22.JPEG', label: 'One More Picture Together ✨' },
+  { img: 'pic23.JPEG', label: 'Green Looks Good on Me 🌿' },
+  { img: 'pic24.JPEG', label: 'Busy Being Beautiful 💫' },
+  { img: 'pic25.JPEG', label: 'That Saree Moment 😍' },
+  { img: 'pic26.JPEG', label: 'My Girl, My Safe Place ❤️' }
+];
+
+function buildPhotoTrack(rowId, startIndex, count) {
+  const track = document.getElementById(rowId);
+
+  for (let rep = 0; rep < 2; rep++) {
+    for (let i = 0; i < count; i++) {
+      const d = photoData[(startIndex + i) % photoData.length];
+
+      const frame = document.createElement('div');
+      frame.className = 'photo-frame';
+
+      frame.innerHTML = `
+        <div class="photo-frame-inner">
+          <img 
+            src="${d.img}" 
+            alt="${d.label}"
+            style="
+              width:100%;
+              height:100%;
+              object-fit:cover;
+              display:block;
+              position:absolute;
+              top:0;
+              left:0;
+            "
+          />
+
+          <div class="photo-placeholder-text">
+            ${d.label}
+          </div>
+        </div>
+
+        <span class="photo-number">
+          ${String((startIndex + i + 1)).padStart(2,'0')}
+        </span>
+      `;
+
+      track.appendChild(frame);
+    }
+  }
+}
+
+buildPhotoTrack('row1', 0, 9);
+buildPhotoTrack('row2', 9, 9);
+buildPhotoTrack('row3', 18, 8);
+
+// --- QUIZ ---
+const quizQuestions = [
+  {
+    icon: '🎂', q: 'What kind of cake are you dreaming of?',
+    options: ['Rich Chocolate Truffle 🍫', 'Fresh Strawberry Cream 🍓', 'Lemon & Lavender Elegance 🌸', 'Classic Red Velvet 🌹']
+  },
+  {
+    icon: '🍽️', q: 'What restaurant vibe speaks to your soul?',
+    options: ['Cozy Italian Candlelight 🕯️', 'Rooftop Fine Dining ✨', 'Authentic Local Hidden Gem 🗺️', 'Trendy Fusion Experience 🌏']
+  },
+  {
+    icon: '👗', q: 'What dress makes you feel like royalty?',
+    options: ['Flowy Floral Maxi 🌺', 'Elegant Silk Midi 💫', 'Bold Statement Mini ✨', 'Romantic Lace Gown 🌙']
+  },
+  {
+    icon: '💐', q: 'Which bouquet takes your breath away?',
+    options: ['Crimson Red Roses 🌹', 'Soft Pink Peonies 🌸', 'Wild Meadow Mix 🌻', 'White Lily Elegance 🤍']
+  },
+  {
+    icon: '💎', q: 'What jewellery would you treasure forever?',
+    options: ['Delicate Gold Necklace ✨', 'Sparkling Stud Earrings 💎', 'Charm Bracelet 🌟', 'Elegant Ring 💍']
+  },
+  {
+    icon: '🌅', q: 'Your perfect birthday moment would be?',
+    options: ['Breakfast in Bed 🛏️', 'Sunset Picnic 🧺', 'Spa Day of Bliss 🧖', 'Surprise Party with Loved Ones 🎉']
+  },
+  {
+    icon: '🧁', q: 'Your ideal birthday treat aside from cake?',
+    options: ['Handmade Chocolates 🍫', 'Macarons from a Patisserie 🥐', 'Artisan Ice Cream 🍦', 'Home-baked Cookies with Love 🍪']
+  },
+  {
+    icon: '🎁', q: 'What experience gift would you love?',
+    options: ['Pottery Class Together 🏺', 'Couples Massage Spa 💆', 'Cooking Class 👨‍🍳', 'Stargazing Camp Night 🌠']
+  },
+];
+
+const quizGrid = document.getElementById('quizGrid');
+const selections = {};
+
+quizQuestions.forEach((q, qi) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.innerHTML = `
+    <div class="quiz-card-icon">${q.icon}</div>
+    <div class="quiz-card-q">${q.q}</div>
+    <div class="quiz-options">
+      ${q.options.map((o, oi) => `<button class="quiz-option" data-q="${qi}" data-i="${oi}" onclick="selectOption(this, ${qi}, ${oi})">${o}</button>`).join('')}
+    </div>
+  `;
+  quizGrid.appendChild(card);
+});
+
+function selectOption(btn, qi, oi) {
+  document.querySelectorAll(`[data-q="${qi}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selections[qi] = { q: quizQuestions[qi].q, answer: quizQuestions[qi].options[oi] };
+  if (Object.keys(selections).length >= 3) {
+    document.getElementById('quizResult').classList.add('visible');
+    compileResults();
+  }
+}
+
+function compileResults() {
+  const panel = document.getElementById('quizResult');
+  panel.classList.add('visible');
+  const entries = Object.values(selections);
+  if (entries.length === 0) {
+    document.getElementById('quizResultText').innerHTML = 'Answer a few questions above to build your perfect birthday blueprint! 💕';
+    return;
+  }
+  let html = entries.map(e => `<strong style="color:var(--rose)">${e.q}</strong><br><em>${e.answer}</em><br><br>`).join('');
+  html += `<br>✨ <em>A birthday curated entirely around you — because you deserve nothing less than perfect.</em>`;
+  document.getElementById('quizResultText').innerHTML = html;
+}
+
+// --- GIFT GENERATOR ---
+const gifts = [
+  { name: 'Personalised Star Map', emoji: '🌌', desc: 'A custom illustration of the night sky on the exact moment we first met — framed and forever.' },
+  { name: 'Gold-Dipped Rose', emoji: '🌹', desc: 'A real rose preserved and dipped in 24K gold — because my love for you never fades.' },
+  { name: 'Handwritten Love Book', emoji: '📖', desc: 'A beautiful journal filled with my handwritten notes, memories, inside jokes, and things I love about you.' },
+  { name: 'Couples Spa Retreat', emoji: '🧖', desc: 'A full day at a luxury spa — massages, facials, and time together in complete bliss.' },
+  { name: 'Private Dinner Under the Stars', emoji: '🌠', desc: 'A rooftop dinner set up just for two, fairy lights, your favourite food, and us.' },
+  { name: 'Jewellery with Your Birthstone', emoji: '💎', desc: 'A custom piece featuring your birthstone — a treasure you can wear every day.' },
+  { name: 'Perfume Blending Session', emoji: '🌺', desc: 'Visit a perfumery and create your very own signature scent together — a fragrance as unique as you are.' },
+  { name: 'Vintage Polaroid Camera', emoji: '📸', desc: 'A beautiful instant camera so we can capture every beautiful moment — and fill an album.' },
+  { name: 'Silk Robe & Pamper Basket', emoji: '🎀', desc: 'A luxurious silk robe, bath bombs, candles, your favourite skincare — the ultimate self-care bundle.' },
+  { name: 'Cooking Class for Two', emoji: '👨‍🍳', desc: 'Learn to cook your dream cuisine together — Italian, Japanese, French — whatever your heart desires.' },
+  { name: 'Surprise Weekend Getaway', emoji: '✈️', desc: 'I pack your bag in secret and take you somewhere you\'ve always wanted to go.' },
+  { name: 'Custom Portrait Painting', emoji: '🎨', desc: 'Commission a beautiful painted portrait of you — art as breathtaking as the woman it captures.' },
+  { name: 'Bouquet of 26 Roses', emoji: '🌹', desc: '26 roses — one for each reason I love you, though truly the list goes on forever.' },
+  { name: 'Astrology Birth Chart', emoji: '⭐', desc: 'A beautifully designed chart of the cosmos at the moment of your birth.' },
+  { name: 'Hot Air Balloon Ride', emoji: '🎈', desc: 'Float above the world together at sunrise — a memory to last a lifetime.' },
+];
+
+let lastGiftIndex = -1;
+function generateGift() {
+  const box = document.getElementById('giftBoxVisual');
+  box.classList.remove('gift-shake');
+  void box.offsetWidth;
+  box.classList.add('gift-shake');
+  setTimeout(() => {
+    let idx;
+    do { idx = Math.floor(Math.random() * gifts.length); } while (idx === lastGiftIndex);
+    lastGiftIndex = idx;
+    const g = gifts[idx];
+
+    document.getElementById('giftEmoji').textContent = g.emoji;
+    document.getElementById('giftName').textContent = g.name;
+    document.getElementById('giftDesc').textContent = g.desc;
+  }, 400);
+}
+
+// --- DATE IDEAS (Draggable) ---
+const dateIdeas = [
+  { month: 'January', emoji: '🎈', idea: 'Hot Air Balloon at Dawn', desc: 'Floating above the world as the sun rises, watching the landscape wake up in golden light.' },
+  { month: 'February', emoji: '🍷', idea: 'Secret Vineyard Tasting', desc: 'A private tour through a beautiful vineyard, tasting fine wines and pairing them with artisanal cheeses.' },
+  { month: 'March', emoji: '🎸', idea: 'Front Row Concert', desc: 'Getting dressed up to go see your absolute favourite artist perform live, singing until we lose our voices.' },
+  { month: 'April', emoji: '🛥️', idea: 'Private Boat & Sunset', desc: 'Renting a private boat to sail the waters, drinking champagne as the sky turns pink and purple.' },
+  { month: 'May', emoji: '🎂', idea: 'The Birthday Extravaganza', desc: 'Your special day. Breakfast in bed, spa treatment, your favourite dinner, and a sky full of stars.' },
+  { month: 'June', emoji: '🏕️', idea: 'Luxury Glamping Getaway', desc: 'A beautiful canvas tent in the wilderness, complete with a real bed, fairy lights, and a private fire pit.' },
+  { month: 'July', emoji: '🎢', idea: 'Amusement Park Adrenaline', desc: 'Eating cotton candy, holding hands on terrifying rollercoasters, and trying to win you a giant plushie.' },
+  { month: 'August', emoji: '🚁', idea: 'Helicopter City Tour', desc: 'Seeing the entire city skyline from above — an unforgettable rush of adrenaline and breathtaking views.' },
+  { month: 'September', emoji: '🎨', idea: 'Midnight Paint & Sip', desc: 'A canvas, a bottle of wine, and jazz music playing while we try (and fail) to paint portraits of each other.' },
+  { month: 'October', emoji: '🚗', idea: 'Spontaneous Road Trip', desc: 'No destination planned. Just a curated playlist, the windows down, and stopping wherever looks beautiful.' },
+  { month: 'November', emoji: '📸', idea: 'Vintage Photo Walk', desc: 'Armed with a polaroid camera, walking through the oldest parts of the city finding hidden cafes and perfect light.' },
+  { month: 'December', emoji: '🏰', idea: 'Weekend in a Castle', desc: 'Renting a room in a historic castle or chateau, exploring grand halls and dining like absolute royalty.' },
+];
+
+const monthsGrid = document.getElementById('monthsGrid');
+let draggedCard = null;
+
+dateIdeas.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'month-card';
+  card.setAttribute('draggable', 'true');
+  card.innerHTML = `
+    <div class="month-label">Month</div>
+    <div class="month-name">${d.month}</div>
+    <div class="card-content-wrapper">
+        <span class="month-emoji">${d.emoji}</span>
+        <div class="month-idea" style="color:var(--rose);font-size:0.85rem;margin-bottom:8px;letter-spacing:1px;font-weight:bold;">${d.idea}</div>
+        <div class="month-idea">${d.desc}</div>
+    </div>
+    <span class="date-idea-tag">Plan This Date</span>
+  `;
+
+  // Drag and Drop Logic
+  card.addEventListener('dragstart', function(e) {
+    draggedCard = this;
+    this.style.opacity = '0.4';
+    e.dataTransfer.effectAllowed = 'move';
+  });
+
+  card.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    return false;
+  });
+
+  card.addEventListener('dragenter', function(e) {
+    this.classList.add('over');
+  });
+
+  card.addEventListener('dragleave', function(e) {
+    this.classList.remove('over');
+  });
+
+  card.addEventListener('drop', function(e) {
+    e.stopPropagation();
+    if (draggedCard !== this) {
+      // Swap only the inner idea details, leave the Month Name fixed!
+      const draggedWrapper = draggedCard.querySelector('.card-content-wrapper');
+      const targetWrapper = this.querySelector('.card-content-wrapper');
+      
+      const tempHtml = draggedWrapper.innerHTML;
+      draggedWrapper.innerHTML = targetWrapper.innerHTML;
+      targetWrapper.innerHTML = tempHtml;
+    }
+    return false;
+  });
+
+  card.addEventListener('dragend', function(e) {
+    this.style.opacity = '1';
+    document.querySelectorAll('.month-card').forEach(c => c.classList.remove('over'));
+  });
+
+  monthsGrid.appendChild(card);
+});
+
+// --- 26 REASONS ---
+const reasons = [
+  { title: 'Your Laugh', desc: 'The way your laugh lights up the entire room — it\'s the best sound in the world and I will spend my life trying to hear it as much as possible.' },
+  { title: 'Your Kindness', desc: 'The way you treat every single person — from strangers to family — with such genuine warmth. It shows the size of your beautiful heart.' },
+  { title: 'Your Strength', desc: 'You carry so much with such grace and quiet courage. You face challenges with a strength that inspires me every single day.' },
+  { title: 'The Way You Think', desc: 'Your mind is extraordinary. The way you see the world, connect ideas, and find beauty in things others overlook — it\'s endlessly fascinating to me.' },
+  { title: 'Your Eyes', desc: 'When you look at me, I feel like the luckiest person alive. Your eyes hold entire universes I could happily get lost in forever.' },
+  { title: 'How You Love', desc: 'You love deeply, completely, and without conditions. Being loved by you is the greatest gift life has ever given me.' },
+  { title: 'Your Curiosity', desc: 'You are always learning, always growing, always asking questions. Your hunger for life and knowledge is one of the most beautiful things about you.' },
+  { title: 'Your Patience', desc: 'You are patient in ways I\'m still learning to be. You give grace so generously — to others and even to me on my worst days.' },
+  { title: 'How You Make Me Feel', desc: 'Around you, I feel like the best version of myself. You believe in me in ways that make me believe in myself. That is an extraordinary thing to do for someone.' },
+  { title: 'Your Silly Side', desc: 'The ridiculous jokes, the random dances, the faces you make when nobody\'s watching — your playfulness is one of my absolute favourite things about you.' },
+  { title: 'Your Ambition', desc: 'The way you chase your dreams with focus and fire makes me so incredibly proud. Watching you work toward what you love is breathtaking.' },
+  { title: 'Your Vulnerability', desc: 'The courage it takes to be open and honest — to share your fears and feelings — is one of the most beautiful and brave things you do.' },
+  { title: 'Your Taste', desc: 'Whether it\'s food, music, aesthetics, or experiences — your taste is impeccable. You make everything around you more beautiful just by existing in it.' },
+  { title: 'How You Care', desc: 'You notice when people are hurting, when things are off, when someone needs something. Your empathy is a rare and precious gift.' },
+  { title: 'Your Voice', desc: 'Whether you\'re whispering, laughing, or telling a story — your voice is the most soothing, wonderful sound. I could listen to you forever.' },
+  { title: 'Your Honesty', desc: 'You speak your truth even when it\'s hard. That kind of integrity is rare and I admire it deeply in you.' },
+  { title: 'The Way You Dream', desc: 'You dream big and beautifully. The vision you have for your life, for us, for the future — it fills me with excitement and hope every time you share it.' },
+  { title: 'Your Comfort', desc: 'Being near you feels like home. Like the one place in the world where everything is okay. You are my safe place.' },
+  { title: 'How You Grow', desc: 'You are never the same person you were six months ago. You evolve, reflect, and become more yourself with time. It\'s extraordinary to witness.' },
+  { title: 'Your Touch', desc: 'Something as simple as your hand in mine makes the entire world quieter and better. Your presence is the most calming thing I know.' },
+  { title: 'Your Passion', desc: 'When you talk about the things you love, your face transforms. That passion, that fire — it\'s one of the most beautiful things I\'ve ever seen in a person.' },
+  { title: 'How You See Beauty', desc: 'You find beauty in the smallest things — a light through curtains, a flower on the street, a little moment. You have taught me to see the world more gently.' },
+  { title: 'Your Loyalty', desc: 'Once you love someone, you love them fiercely. Your loyalty is solid and steady and I am so grateful every day to be someone you love.' },
+  { title: 'The Way You Forgive', desc: 'You let go with grace. You choose love over resentment, and growth over grudges. That is one of the most beautiful qualities a person can have.' },
+  { title: 'Your Confidence', desc: 'The way you carry yourself — especially when you\'re fully, unapologetically yourself — is one of the most magnetic things about you. You are extraordinary.' },
+  { title: 'Simply, You', desc: 'Not any single thing — but all of it. Every contradiction, every quirk, every layer. All of you. Exactly as you are. You are everything, and I love you endlessly.' },
+];
+
+const reasonsGrid = document.getElementById('reasonsGrid');
+reasons.forEach((r, i) => {
+  const cell = document.createElement('div');
+  cell.className = 'reason-cell';
+  cell.innerHTML = `
+    <div class="reason-number">${String(i+1).padStart(2,'0')}</div>
+    <div class="reason-content">
+      <div class="reason-title">${r.title}</div>
+      <div class="reason-desc">${r.desc}</div>
+    </div>
+  `;
+  reasonsGrid.appendChild(cell);
+});
+
+// --- INTERSECTION OBSERVER for animations ---
+const observerOpts = { threshold: 0.1 };
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOpts);
+
+document.querySelectorAll('.month-card, .reason-cell, .quiz-card, .countdown-unit').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
